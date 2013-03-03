@@ -24,5 +24,14 @@ Transactions are treated as immutable objects, i.e. if they are changed, they ar
 
 Accounts, Currencies, and securities are mutable.
 
-Engine instances are named and mapped allowing multiple Engines / Databases to be used within the same UI should the necessary support be added.  The plan was to create an archive mechanism allowing old transactions to be loaded on demand from an "Archive" database keeping the database of the active year much smaller to improve speed. 
+Engine instances are named and mapped allowing multiple Engines / Databases to be used within the same UI should the necessary support be added.  
+_The plan was to create an archive mechanism allowing old transactions to be loaded on demand from an "Archive" database keeping the database of the active year much smaller to improve speed. _
+
+When change are made to the database, messages are emitted to registered listeners via the MessageBus.  Messages are not sent until the change to the database is complete.  Registered listeners are kept as WeakReferences preventing memory leaks and simplifying how UI components are destroyed
+
+## User Interface
+The UI utilizes the Observer pattern to listen to Engine events.  UI components are highly decoupled from each other and are responsible to handling Engine event on a per component basis.  As an example, you can have the same account's transaction register open in the main UI as well as a stand alone window.  Each window is independent and will process changes to the account independently... they do not know each other exist.
+
+## 2.x Client / Server
+The current client / server is implemented using the db4o database format.  As newer releases of db4o  
 
