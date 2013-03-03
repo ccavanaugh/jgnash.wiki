@@ -32,5 +32,9 @@ When change are made to the database, messages are emitted to registered listene
 ## User Interface
 The UI utilizes the Observer pattern to listen to Engine events.  UI components are highly decoupled from each other and are responsible to handling Engine event on a per component basis.  As an example, you can have the same account's transaction register open in the main UI as well as a stand alone window.  Each window is independent and will process changes to the account independently... they do not know each other exist.
 
-## 2.x Client / Server
+# 2.x Client / Server
 The current client / server is implemented using the [db4o](http://www.db4o.com/) database.  As newer releases of db4o have been pushed out, it's been difficult update to later releases without suffering corruption issues because of the new Transparent Activation architecture.  Also, development of db4o seems to have slowed significantly since being purchased by Versant.
+
+When operating in a client / server operation, the Engine events are pushed to the client by serializing the message events using XStream and using the [Mina](http://mina.apache.org/) library to handle the network protocol.  The messages are eventually decoded into a pushed to the UI.
+
+As designed, the same UI code is used for local operation or Client / Server operation.  The db4o databases handles the syncing of remote database with the client side and the UI responds to the networked messages.
