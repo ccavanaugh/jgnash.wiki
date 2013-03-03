@@ -33,5 +33,4 @@ When change are made to the database, messages are emitted to registered listene
 The UI utilizes the Observer pattern to listen to Engine events.  UI components are highly decoupled from each other and are responsible to handling Engine event on a per component basis.  As an example, you can have the same account's transaction register open in the main UI as well as a stand alone window.  Each window is independent and will process changes to the account independently... they do not know each other exist.
 
 ## 2.x Client / Server
-The current client / server is implemented using the db4o database format.  As newer releases of db4o  
-
+The current client / server is implemented using the [db4o](http://www.db4o.com/) database.  As newer releases of db4o have been pushed out, it's been difficult update to later releases without suffering corruption issues because of the new Transparent Activation architecture.  Also, development of db4o seems to have slowed significantly since being purchased by Versant.
