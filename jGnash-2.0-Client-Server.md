@@ -25,7 +25,7 @@ Transactions are treated as immutable objects, i.e. if they are changed, they ar
 Accounts, Currencies, and securities are mutable.
 
 Engine instances are named and mapped allowing multiple Engines / Databases to be used within the same UI should the necessary support be added.  
-_The plan was to create an archive mechanism allowing old transactions to be loaded on demand from an "Archive" database keeping the database of the active year much smaller to improve speed. _
+_The plan was to create an archive mechanism allowing old transactions to be loaded on demand from an "Archive" database keeping the database of the active year much smaller to improve speed._
 
 When change are made to the database, messages are emitted to registered listeners via the MessageBus.  Messages are not sent until the change to the database is complete.  Registered listeners are kept as WeakReferences preventing memory leaks and simplifying how UI components are destroyed
 
