@@ -18,5 +18,5 @@ Create a remote dao type to handle the remote connection leaving the UI code unt
 
 Remote dao could utilize a SQL or Graph database with remote capabilities.  It would maintain the xml or bxds file format for simplicity, but create a temporary native database (SQL, Graph) at runtime.  At shutdown and period periods when idle, the database to saved back to the xml or bxds format.
 >The benefit is there is not a need to be careful with schema changes, the user only has one data file to
->worry about protecting and backing up.  Moving between local use and client / server use would be >transparent.
+>worry about protecting and backing up.  Moving between local use and client / server use would be transparent.
     
