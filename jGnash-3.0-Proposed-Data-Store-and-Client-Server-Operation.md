@@ -8,18 +8,10 @@ Make Client Server Operation is completely independent of the Data Store.  It wo
 
 Instead of using a graph of objects and maintaining references to the objects, utilize a fast map using UUID's for lookup (Similar to jGnash 1.x). When object are updated, the object is simply replaced in the fast map.  Because objects are looked up, there is little risk of leaking objects upon UI updates and the clients only need to keep the map in sync with the server.
 
-
-
-The desktop application could be maintained as is with a new dao and leave existing db4o in place until new code base is complete.
-
 ## Desktop Client ##
-Create a remote dao type to handle the remote connection leaving the UI code untouched.  Benefit is standard code and no performance impact to users who work with local files.
+The Object Map/Cache will keep itself synchronized with the latest version of an object the server has using a pull system.  Change notifications will be pushed by the server, or could be polled.  The existing DAO's for XStream would remain relatively untouched.  The server side would more or less be a simple object store that stores data and notifies of updates.
 
-Remote dao could utilize a SQL or Graph database with remote capabilities.  It would maintain the xml or bxds file format for simplicity, but create a temporary native database (SQL, Graph) at runtime.  At shutdown and period periods when idle, the database to saved back to the xml or bxds format.
->The benefit is there is not a need to be careful with schema changes, the user only has one data file to
->worry about protecting and backing up.  Moving between local use and client / server use would be transparent.
-
-> Leveraging existing client / server technologies with a simple dao and conversion wrapper make additional of new remote backends relatively simple instead of growing custom code.  The negative aspect is additional dependencies and the bloat of unused capabilities.
+Discoverable objects could carry a timestamp and the client could then cache data using the standard format to speed up starts and would pull only the latest objects instead of the complete database.
 
 ## Remote / Web / Handheld Client ##
 Create a jGnash specific API to request (Pull) information and submit data change requests.  Maintain the existing MessageBus so client does not have to poll for changes.  The API could be a wrapper around the existing Engine API.
